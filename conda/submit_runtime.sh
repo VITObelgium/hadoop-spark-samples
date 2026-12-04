@@ -5,7 +5,7 @@ set -a
 if [ "${SPARK_VERSION:-3.5.0}" = "4.0.1" ] || [ "${SPARK_VERSION:-3.5.0}" = "4" ]; then
     source ../scripts/source_spark4.sh
 else
-    source ../scripts/source_new_cluster
+    source ../scripts/source_spark3.sh
 fi
 
 ${SPARK_HOME}/bin/spark-submit \

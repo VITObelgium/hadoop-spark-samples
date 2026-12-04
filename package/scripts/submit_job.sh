@@ -8,7 +8,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 if [ "${SPARK_VERSION:-3.5.0}" = "4.0.1" ] || [ "${SPARK_VERSION:-3.5.0}" = "4" ]; then
     source "$SCRIPT_DIR/source_spark4.sh"
 else
-    source "$SCRIPT_DIR/source_new_cluster"
+    source "$SCRIPT_DIR/source_spark3.sh"
 fi
 
 #The used docker image 

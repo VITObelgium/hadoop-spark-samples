@@ -34,7 +34,7 @@ This will create a `sample_venv.tar.gz` file.
 ## Step 2: Submit the Job to YARN
 
 Before submitting, make sure to source the appropriate environment script for your Spark version:
-- `source ../scripts/source_new_cluster` - For Spark 3.5.0
+- `source ../scripts/source_spark3.sh` - For Spark 3.5.0
 - `source ../scripts/source_spark4.sh` - For Spark 4.0.1
 
 
@@ -45,7 +45,7 @@ You can provide the environment archive to Spark in two ways.
 This command sends the `sample_venv.tar.gz` file from your local machine along with the job. Configure **`SPARK_VERSION`** for the Spark version you want to use: `3.5.0` or `4.0.1`.
 
 **Manual command** 
-(source the right environment first: `source ../scripts/source_new_cluster` for Spark 3.5.0, or `source ../scripts/source_spark4.sh` for Spark 4.0.1).
+(source the right environment first: `source ../scripts/source_spark3.sh` for Spark 3.5.0, or `source ../scripts/source_spark4.sh` for Spark 4.0.1).
 
 If `spark-submit` is not found, use `${SPARK_HOME}/bin/spark-submit` instead (the source scripts set `SPARK_HOME`).
 

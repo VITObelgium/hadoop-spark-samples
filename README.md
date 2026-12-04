@@ -1,18 +1,10 @@
-## End of life: old Hadoop cluster
+## Connecting to the Hadoop Cluster
 
-The **old** Hadoop cluster reaches end of life on **Monday 29 June 2026**. After that date, only the **new** cluster is available. If you still use the old cluster, migrate before the deadline. See the [Hadoop migration / EOL overview](../hadoop/hadoop_config/docs/HADOOP_MIGRATION_EOL.md) for context, differences between old and new cluster, and migration options (Docker, conda, venv).
-
-----
-
-## ❗ Important Note: Connecting to the New Hadoop Cluster
-
-We are currently in a transition period from our old Hadoop cluster to a new, upgraded cluster. By default, the `userVM` is configured to interact with the **old** cluster.
-
-To run the examples in this repository against the **new cluster**, you **must** set the following environment variables in your terminal session and/or scripts *before* running any commands.
+To run the examples in this repository against the Hadoop cluster (`*.hadoop.rscluster.vito.be`), set the following environment variables in your terminal session and/or scripts *before* running any commands.
 
 ### For `hdfs` and `yarn` Commands
 
-If you need to interact directly with HDFS or YARN on the new cluster, run these commands first:
+If you need to interact directly with HDFS or YARN, run these commands first:
 
 ```bash
 export HADOOP_HOME=/usr/local/hadoop/
@@ -22,7 +14,7 @@ export PATH=/usr/local/hadoop/bin/:$PATH
 
 ### For `spark-submit` Commands
 
-To ensure your Spark jobs are submitted to the new cluster, you must set these variables in addition to the above. The new cluster supports both **Spark 3.5.0** and **Spark 4.0.1**.
+To submit Spark jobs, set these variables in addition to the above. The cluster supports both **Spark 3.5.0** and **Spark 4.0.1**.
 
 If `spark-submit` is not found when you run it manually, use `${SPARK_HOME}/bin/spark-submit` instead (the source scripts set `SPARK_HOME`).
 
@@ -55,12 +47,12 @@ java -version 2>&1 | grep -E "version|openjdk"
 ```
 
 To make this easier the repository contains source files in the `/scripts/` folder:
-- `source_new_cluster` - Sets up environment for Spark 3.5.0
+- `source_spark3.sh` - Sets up environment for Spark 3.5.0
 - `source_spark4.sh` - Sets up environment for Spark 4.0.1 (includes Java 17 configuration)
 
 You can source these files directly to set the correct environment variables:
 ```bash
-source scripts/source_new_cluster      # For Spark 3.5.0
+source scripts/source_spark3.sh      # For Spark 3.5.0
 # or
 source scripts/source_spark4.sh        # For Spark 4.0.1
 ```

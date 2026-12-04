@@ -29,8 +29,8 @@ The Docker image for this sample is already built and publicly available. You **
 
 This script automates the process of submitting the Spark job with all the required configurations for a Dockerized environment.
 
-* **`source ...`**: This command loads the environment variables (`SPARK_HOME`, `HADOOP_CONF_DIR`, etc.) required to target the new Hadoop cluster and the correct Spark version. The repository supports both Spark 3.5.0 and Spark 4.0.1:
-  - `source ../scripts/source_new_cluster` - For Spark 3.5.0
+* **`source ...`**: This command loads the environment variables (`SPARK_HOME`, `HADOOP_CONF_DIR`, etc.) required to target the Hadoop cluster and the correct Spark version. The repository supports both Spark 3.5.0 and Spark 4.0.1:
+  - `source ../scripts/source_spark3.sh` - For Spark 3.5.0
   - `source ../scripts/source_spark4.sh` - For Spark 4.0.1 (automatically sets `JAVA_HOME` to Java 17, which is required for Spark 4.0.1)
 
 * **`MOUNTS`**: This variable defines critical volume mounts. It maps files and directories from the host machine (the cluster node) into the Docker container. This is necessary for services like Kerberos (`krb5.conf`) and SSSD (`sss/pipes`) to work correctly, enabling proper authentication inside the container.
